@@ -14,31 +14,45 @@ import model.Produk;
 public class KatalogProduk {
     private final List<Produk> daftar = new ArrayList<>();
 
-    public void tambah(Produk p) throws DataTidakValidException {
+    public void periksaIsi(Produk p) throws DataTidakValidException {
         if (p.getKode() == null || p.getKode().isBlank()) {
             throw new DataTidakValidException("Kode", "Kode produk tidak boleh kosong.");
+        }
+        if (p.getNama() == null || p.getNama().isBlank()) {
+            throw new DataTidakValidException("Nama", "Nama produk tidak boleh kosong.");
         }
         if (p.getHarga() <= 0) {
             throw new DataTidakValidException("Harga", "Harga harus lebih dari nol.");
         }
+    }
+
+    public boolean adaKode(String kode) {
         for (Produk x : daftar) {
-            if (x.getKode().equalsIgnoreCase(p.getKode())) {
-                throw new DataTidakValidException("Kode", "Kode produk sudah ada.");
-            }
+            if (x.getKode().equalsIgnoreCase(kode)) { return true; }
+        }
+        return false;
+    }
+
+    public void tambah(Produk p) throws DataTidakValidException {
+        periksaIsi(p);
+        if (adaKode(p.getKode())) {
+            throw new DataTidakValidException("Kode", "Kode produk sudah ada.");
         }
         daftar.add(p);
     }
 
-    public List<Produk> semua() {
-        return Collections.unmodifiableList(daftar);
+    // mengganti seluruh isi dengan data terbaru dari basis data
+    public void ganti(List<Produk> baru) {
+        daftar.clear();
+        daftar.addAll(baru);
     }
+
+    public List<Produk> semua() { return Collections.unmodifiableList(daftar); }
 
     public List<Produk> cari(String kata) {
         List<Produk> hasil = new ArrayList<>();
         for (Produk p : daftar) {
-            if (p.getNama().toLowerCase().contains(kata.toLowerCase())) {
-                hasil.add(p);
-            }
+            if (p.getNama().toLowerCase().contains(kata.toLowerCase())) { hasil.add(p); }
         }
         return hasil;
     }
@@ -51,9 +65,7 @@ public class KatalogProduk {
 
     public long totalNilai() {
         long total = 0;
-        for (Produk p : daftar) {
-            total += p.getHarga();
-        }
+        for (Produk p : daftar) { total += p.getHarga(); }
         return total;
     }
 }
