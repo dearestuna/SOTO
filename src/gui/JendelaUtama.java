@@ -85,12 +85,14 @@ public class JendelaUtama extends JFrame {
         modelTabel.muat(kontrol.cari(isiCari.getText()));
     }
 
+    // [Atribusi AI] View hanya meneruskan isian; pembuatan objek dilakukan controller
     private void aksiTambah() {
         DialogProduk dialog = new DialogProduk(this);
         dialog.setVisible(true);
-        Produk baru = dialog.getHasil();
-        if (baru == null) { return; }
+        if (!dialog.isDisimpan()) { return; }
         try {
+            Produk baru = kontrol.buatProduk(dialog.getJenis(), dialog.getKode(),
+                    dialog.getNama(), dialog.getHarga(), dialog.getExtra1(), dialog.getExtra2());
             kontrol.tambah(baru);
             modelTabel.muat(kontrol.daftar());
             perbaruiStatus();
@@ -108,9 +110,10 @@ public class JendelaUtama extends JFrame {
         }
         DialogProduk dialog = new DialogProduk(this, terpilih);
         dialog.setVisible(true);
-        Produk hasil = dialog.getHasil();
-        if (hasil == null) { return; }
+        if (!dialog.isDisimpan()) { return; }
         try {
+            Produk hasil = kontrol.buatProduk(dialog.getJenis(), dialog.getKode(),
+                    dialog.getNama(), dialog.getHarga(), dialog.getExtra1(), dialog.getExtra2());
             kontrol.perbarui(hasil);
             modelTabel.muat(kontrol.daftar());
             perbaruiStatus();

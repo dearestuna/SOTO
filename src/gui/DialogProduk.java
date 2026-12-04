@@ -18,7 +18,10 @@ public class DialogProduk extends JDialog {
     private final JTextField isiExtra1 = new JTextField(16);
     private final JLabel labelExtra2 = new JLabel("Jumlah item");
     private final JTextField isiExtra2 = new JTextField(6);
-    private transient Produk hasil;
+
+    // hasil isian (teks mentah), diolah oleh controller
+    private boolean disimpan;
+    private String jenis, kode, nama, harga, extra1, extra2;
 
     public DialogProduk(JendelaUtama induk) {
         super(induk, "Tambah Produk", true);
@@ -27,7 +30,6 @@ public class DialogProduk extends JDialog {
         setLocationRelativeTo(induk);
     }
 
-    // mode Ubah: form diisi dari produk terpilih
     public DialogProduk(JendelaUtama induk, Produk p) {
         this(induk);
         setTitle("Ubah Produk");
@@ -86,30 +88,23 @@ public class DialogProduk extends JDialog {
         labelExtra2.setText(topUp ? "Jumlah item" : "(tidak dipakai)");
         isiExtra2.setEnabled(topUp);
     }
-
-    // view hanya mengumpulkan masukan; validasi isi dilakukan controller
+    
     private void prosesSimpan() {
-        try {
-            hasil = bentukProduk();
-            dispose();
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Harga, jumlah item, atau durasi harus berupa angka.",
-                    "Masukan tidak valid", JOptionPane.WARNING_MESSAGE);
-        }
+        jenis = (String) pilihJenis.getSelectedItem();
+        kode = isiKode.getText();
+        nama = isiNama.getText();
+        harga = isiHarga.getText();
+        extra1 = isiExtra1.getText();
+        extra2 = isiExtra2.getText();
+        disimpan = true;
+        dispose();
     }
 
-    private Produk bentukProduk() {
-        String kode = isiKode.getText().trim();
-        String nama = isiNama.getText().trim();
-        long harga = Long.parseLong(isiHarga.getText().trim());
-        if ("Top-Up Game".equals(pilihJenis.getSelectedItem())) {
-            return new TopUpGame(kode, nama, harga, isiExtra1.getText().trim(),
-                    Integer.parseInt(isiExtra2.getText().trim()));
-        }
-        return new LanggananDigital(kode, nama, harga,
-                Integer.parseInt(isiExtra1.getText().trim()));
-    }
-
-    public Produk getHasil() { return hasil; }
+    public boolean isDisimpan() { return disimpan; }
+    public String getJenis() { return jenis; }
+    public String getKode() { return kode; }
+    public String getNama() { return nama; }
+    public String getHarga() { return harga; }
+    public String getExtra1() { return extra1; }
+    public String getExtra2() { return extra2; }
 }

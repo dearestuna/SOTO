@@ -11,7 +11,9 @@ import eksepsi.SistemException;
 import java.util.List;
 import layanan.KatalogProduk;
 import layanan.UrutNama;
+import model.LanggananDigital;
 import model.Produk;
+import model.TopUpGame;
 
 public class KontrolProduk {
     private final ProdukDAO dao;
@@ -28,6 +30,23 @@ public class KontrolProduk {
     public List<Produk> cari(String kata) {
         if (kata == null || kata.isBlank()) { return daftar(); }
         return katalog.cari(kata.trim());
+    }
+
+    // [Atribusi AI] Pembuatan objek dan parsing angka dipindah dari view ke controller
+    public Produk buatProduk(String jenis, String kode, String nama, String hargaTeks,
+            String extra1, String extra2) throws DataTidakValidException {
+        try {
+            long harga = Long.parseLong(hargaTeks.trim());
+            if ("Top-Up Game".equals(jenis)) {
+                return new TopUpGame(kode.trim(), nama.trim(), harga,
+                        extra1.trim(), Integer.parseInt(extra2.trim()));
+            }
+            return new LanggananDigital(kode.trim(), nama.trim(), harga,
+                    Integer.parseInt(extra1.trim()));
+        } catch (NumberFormatException e) {
+            throw new DataTidakValidException("Angka",
+                    "Harga, jumlah item, atau durasi harus berupa angka.");
+        }
     }
 
     // [Atribusi AI] Validasi dilakukan di controller, baru disimpan lewat DAO
