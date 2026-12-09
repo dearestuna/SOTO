@@ -1,1 +1,5 @@
-/dist/
+﻿build/
+dist/
+*.class
+*.dat
+nbproject/private/
