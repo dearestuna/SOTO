@@ -49,7 +49,6 @@ public class KontrolProduk {
         }
     }
 
-    // [Atribusi AI] Validasi dilakukan di controller, baru disimpan lewat DAO
     public void tambah(Produk p) throws SistemException {
         katalog.periksaIsi(p);
         if (katalog.adaKode(p.getKode())) {

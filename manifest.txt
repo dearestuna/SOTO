@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Main-Class: uas_soto_2505181009.UAS_SOTO_2505181009
+Implementation-Title: UAS_SOTO_2505181009
+Implementation-Version: 1.0
+
